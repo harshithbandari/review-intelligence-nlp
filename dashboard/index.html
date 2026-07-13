@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Review Intelligence Dashboard</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;
+        --pos:#22c55e;--neg:#ef4444;--accent:#3b82f6;--warn:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:24px 28px;border-bottom:1px solid #334155}
+  h1{margin:0 0 4px;font-size:22px}
+  .sub{color:var(--muted);font-size:13px}
+  .wrap{padding:22px 28px;max-width:1150px;margin:0 auto}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .kpi{background:var(--card);border:1px solid #334155;border-radius:12px;padding:16px}
+  .kpi .n{font-size:26px;font-weight:700}
+  .kpi .l{color:var(--muted);font-size:12px;margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid #334155;border-radius:12px;padding:16px}
+  .card h2{font-size:15px;margin:0 0 12px}
+  .bar{height:22px;border-radius:5px;background:var(--accent);display:flex;align-items:center;
+       padding-left:8px;font-size:12px;color:#fff;white-space:nowrap}
+  .row{display:flex;align-items:center;gap:10px;margin:7px 0}
+  .row .lab{width:150px;font-size:12px;color:var(--muted);text-align:right;flex:none}
+  .row .val{width:60px;font-size:12px;flex:none}
+  .seg{height:20px;border-radius:5px}
+  .theme{border-top:1px solid #334155;padding:10px 0}
+  .theme .t{font-weight:600;font-size:13px}
+  .theme .terms{color:var(--muted);font-size:11px;margin:2px 0}
+  .theme .ex{font-size:11px;font-style:italic;color:#cbd5e1;margin-top:4px}
+  .pill{display:inline-block;padding:1px 7px;border-radius:20px;font-size:10px;margin-left:6px}
+  .full{grid-column:1/3}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  td,th{padding:6px 8px;border-bottom:1px solid #334155;text-align:left}
+  .u{color:var(--warn);font-weight:700}
+  .note{color:var(--muted);font-size:11px;margin-top:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Review Intelligence Dashboard</h1>
+  <div class="sub">Sentiment, themes, feature requests and urgent issues mined from customer reviews — built with Python, scikit-learn (TF-IDF + Logistic Regression + KMeans).</div>
+</header>
+<div class="wrap" id="app"><p id="err" class="sub">Loading data… if this stays, run <code>python src/pipeline.py</code> first.</p></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.REVIEW_DATA;
+  if(!D){return;}
+  var app = document.getElementById('app');
+  function fmt(n){return n.toLocaleString();}
+  function color(v){return v<0?'var(--neg)':(v<0.15?'var(--warn)':'var(--pos)');}
+
+  // KPIs
+  var kpis = [
+    ['n_reviews','Reviews analysed', fmt(D.n_reviews)],
+    ['acc','Sentiment accuracy', (D.sentiment_model_accuracy*100).toFixed(1)+'%'],
+    ['fr','Feature requests', fmt(D.n_feature_requests)],
+    ['urg','Urgent issues', fmt(D.n_urgent)]
+  ];
+  var html = '<div class="kpis">'+kpis.map(function(k){
+    return '<div class="kpi"><div class="n">'+k[2]+'</div><div class="l">'+k[1]+'</div></div>';
+  }).join('')+'</div>';
+
+  html += '<div class="grid">';
+
+  // Aspect sentiment
+  html += '<div class="card"><h2>Sentiment by aspect (worst first)</h2>';
+  D.aspects.forEach(function(a){
+    var w = Math.round((a.avg_sentiment+1)/2*100);
+    html += '<div class="row"><div class="lab">'+a.aspect+'</div>'
+         +'<div style="flex:1"><div class="seg" style="width:'+w+'%;background:'+color(a.avg_sentiment)+'"></div></div>'
+         +'<div class="val">'+a.avg_sentiment.toFixed(2)+'</div></div>';
+  });
+  html += '<div class="note">Lower/red = customers are unhappy about this. Priority target: <b>'+D.worst_aspect+'</b>.</div></div>';
+
+  // Themes
+  html += '<div class="card"><h2>Discovered themes (unsupervised)</h2>';
+  D.themes.slice(0,6).forEach(function(t){
+    var s = t.avg_sentiment;
+    html += '<div class="theme"><span class="t">'+t.label+'</span>'
+         +'<span class="pill" style="background:'+color(s)+'">'+fmt(t.size)+' reviews · '+s.toFixed(2)+'</span>'
+         +'<div class="terms">'+t.top_terms+'</div>'
+         +'<div class="ex">“'+(t.examples&&t.examples[0]?t.examples[0]:'')+'”</div></div>';
+  });
+  html += '</div>';
+
+  // Urgent table
+  html += '<div class="card full"><h2>Top urgent reviews to action now</h2><table>'
+       +'<tr><th>Product</th><th>Rating</th><th>Urgency</th><th>Review</th></tr>';
+  D.top_urgent.slice(0,8).forEach(function(r){
+    html += '<tr><td>'+r.product+'</td><td>'+r.rating+'★</td>'
+         +'<td class="u">'+r.urgency+'</td><td>'+r.text+'</td></tr>';
+  });
+  html += '</table></div>';
+
+  html += '</div>';
+  html += '<div class="note">Model: TF-IDF (1–2 grams) + Logistic Regression, weakly supervised by star rating; held-out accuracy '
+        +(D.sentiment_model_accuracy*100).toFixed(1)+'%. Themes via KMeans. Data is synthetic but modeled on public Amazon/Olist review structure.</div>';
+
+  app.innerHTML = html;
+})();
+</script>
+</body>
+</html>
