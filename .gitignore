@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+# regenerate locally with `python src/generate_reviews.py`
+data/reviews.csv
