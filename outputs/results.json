@@ -1,0 +1,232 @@
+{
+  "n_reviews": 6000,
+  "sentiment_model_accuracy": 0.879,
+  "sentiment_precision_negative": 0.847,
+  "sentiment_recall_negative": 0.845,
+  "pct_positive": 62.1,
+  "n_feature_requests": 753,
+  "n_urgent": 2294,
+  "themes": [
+    {
+      "theme_id": 5,
+      "label": "customer support",
+      "top_terms": "support, fit, customer, size, way, sizing",
+      "size": 1651,
+      "avg_sentiment": -0.188,
+      "avg_rating": 2.67,
+      "examples": [
+        "The fit is perfect and true to size. customer support was helpful and responsive",
+        "The fit is perfect and true to size. customer support was helpful and responsive",
+        "Support resolved my issue quickly and kindly. customer support was helpful and responsive, but fit is off, way too tight and uncomfortable"
+      ]
+    },
+    {
+      "theme_id": 3,
+      "label": "packaging",
+      "top_terms": "packaging, wasteful, packaging wasteful, stopped working, stopped, working",
+      "size": 868,
+      "avg_sentiment": -0.202,
+      "avg_rating": 2.69,
+      "examples": [
+        "Packaging was neat and eco friendly. came in tidy recyclable packaging",
+        "Came in tidy recyclable packaging, but charging stopped working and the battery is dead",
+        "Came in tidy recyclable packaging, but the box was crushed and packaging was a mess"
+      ]
+    },
+    {
+      "theme_id": 2,
+      "label": "quality / durability",
+      "top_terms": "well, quality, build quality, quality feels, build, feels",
+      "size": 784,
+      "avg_sentiment": 0.435,
+      "avg_rating": 3.76,
+      "examples": [
+        "Excellent quality, sturdy and well made. the build quality feels premium and solid",
+        "Excellent quality, sturdy and well made. the build quality feels premium and solid",
+        "Poor build quality, it feels flimsy and fell apart, but excellent quality, sturdy and well made"
+      ]
+    },
+    {
+      "theme_id": 6,
+      "label": "battery / charging",
+      "top_terms": "battery, battery life, life, lasts, life amazing, lasts all",
+      "size": 695,
+      "avg_sentiment": 0.517,
+      "avg_rating": 3.83,
+      "examples": [
+        "Long battery life and charges fast. battery life is amazing and lasts all day",
+        "Long battery life and charges fast. battery life is amazing and lasts all day",
+        "Long battery life and charges fast. battery life is amazing and lasts all day"
+      ]
+    },
+    {
+      "theme_id": 1,
+      "label": "shipping / delivery",
+      "top_terms": "arrived, shipping, took, day early, shipping fast, early",
+      "size": 691,
+      "avg_sentiment": 0.042,
+      "avg_rating": 3.08,
+      "examples": [
+        "It took forever to arrive and arrived damaged in transit. shipping took three weeks and tracking never updated",
+        "Shipping took three weeks and tracking never updated. it took forever to arrive and arrived damaged in transit",
+        "Arrived on time and the courier was great. shipping was fast and arrived a day early"
+      ]
+    },
+    {
+      "theme_id": 0,
+      "label": "sizing / fit",
+      "top_terms": "exactly, what, exactly described, great exactly, fits great, fits",
+      "size": 593,
+      "avg_sentiment": 0.735,
+      "avg_rating": 4.24,
+      "examples": [
+        "Fits great, exactly as described. affordable and does exactly what it should",
+        "Affordable and does exactly what it should. fits great, exactly as described",
+        "Affordable and does exactly what it should. fits great, exactly as described"
+      ]
+    },
+    {
+      "theme_id": 4,
+      "label": "customer support",
+      "top_terms": "great, answered within, great service, within hour, within, service answered",
+      "size": 460,
+      "avg_sentiment": 0.683,
+      "avg_rating": 4.08,
+      "examples": [
+        "Great service, they answered within an hour. great value for the price, worth every penny",
+        "Great value for the price, worth every penny. great service, they answered within an hour",
+        "Great value for the price, worth every penny"
+      ]
+    },
+    {
+      "theme_id": 7,
+      "label": "quality / durability",
+      "top_terms": "durable, durable high, high quality, feel durable, feel, materials feel",
+      "size": 258,
+      "avg_sentiment": 0.686,
+      "avg_rating": 4.08,
+      "examples": [
+        "Materials feel durable and high quality",
+        "Materials feel durable and high quality",
+        "Materials feel durable and high quality"
+      ]
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "packaging",
+      "mentions": 1174,
+      "avg_sentiment": -0.027,
+      "pct_negative": 47.0
+    },
+    {
+      "aspect": "sizing / fit",
+      "mentions": 954,
+      "avg_sentiment": 0.043,
+      "pct_negative": 44.0
+    },
+    {
+      "aspect": "customer support",
+      "mentions": 1343,
+      "avg_sentiment": 0.124,
+      "pct_negative": 38.7
+    },
+    {
+      "aspect": "price / value",
+      "mentions": 1162,
+      "avg_sentiment": 0.126,
+      "pct_negative": 40.3
+    },
+    {
+      "aspect": "quality / durability",
+      "mentions": 1339,
+      "avg_sentiment": 0.143,
+      "pct_negative": 36.4
+    },
+    {
+      "aspect": "shipping / delivery",
+      "mentions": 1240,
+      "avg_sentiment": 0.155,
+      "pct_negative": 36.6
+    },
+    {
+      "aspect": "battery / charging",
+      "mentions": 1246,
+      "avg_sentiment": 0.23,
+      "pct_negative": 31.8
+    }
+  ],
+  "top_urgent": [
+    {
+      "review_id": 493,
+      "product": "LumiDesk LED Lamp",
+      "rating": 2,
+      "urgency": 7,
+      "text": "Stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 4907,
+      "product": "Nomad Backpack 30L",
+      "rating": 2,
+      "urgency": 7,
+      "text": "Stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 3243,
+      "product": "LumiDesk LED Lamp",
+      "rating": 1,
+      "urgency": 7,
+      "text": "Stopped working after a few days, clearly defective, but fits great, exactly as described it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 355,
+      "product": "Nomad Backpack 30L",
+      "rating": 5,
+      "urgency": 7,
+      "text": "Gave it a couple of weeks before writing this. stopped working after a few days, clearly defective. it took forever to arrive and arrived damaged in transit, but sizing was accurate and comfortable. should have a waterproof version it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 3824,
+      "product": "TrailPro Water Bottle",
+      "rating": 4,
+      "urgency": 7,
+      "text": "Stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 5988,
+      "product": "LumiDesk LED Lamp",
+      "rating": 1,
+      "urgency": 7,
+      "text": "Gave it a couple of weeks before writing this. stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 2241,
+      "product": "Nomad Backpack 30L",
+      "rating": 3,
+      "urgency": 7,
+      "text": "Delivery was late and the package was left in the rain. stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 2453,
+      "product": "PeakFit Running Shoes",
+      "rating": 1,
+      "urgency": 6,
+      "text": "Customer service never responded to my emails. delivery was late and the package was left in the rain it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 2104,
+      "product": "BrewMax Coffee Maker",
+      "rating": 1,
+      "urgency": 6,
+      "text": "This was my second purchase from this brand. size chart is wrong, had to return it. the quality is cheap and it broke after a week it is a safety hazard and overheated dangerously."
+    },
+    {
+      "review_id": 3210,
+      "product": "PowerCore 20K Charger",
+      "rating": 2,
+      "urgency": 6,
+      "text": "Customer service never responded to my emails it is a safety hazard and overheated dangerously."
+    }
+  ],
+  "worst_aspect": "packaging"
+}
