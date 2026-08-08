@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Review Intelligence — NLP Analyzer for Customer Reviews</title>
+<meta name="description" content="An NLP pipeline that turns 6,000 free-text product reviews into decisions: sentiment (87.9% accuracy), theme discovery, aspect-level sentiment, urgency triage and an auto-extracted feature backlog. By Harshith Bandari."/>
+<meta property="og:title" content="Review Intelligence — Customer Review NLP Dashboard"/>
+<meta property="og:description" content="An NLP pipeline that turns 6,000 free-text product reviews into decisions: sentiment (87.9% accuracy), theme discovery, aspect-level sentiment, urgency triage and an auto-extracted feature backlog. By Harshith Bandari."/>
+<meta property="og:type" content="website"/><meta property="og:image" content="preview.png"/>
+<meta property="og:url" content="https://harshithbandari.github.io/review-intelligence-nlp/"/><meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script src="data.js"></script>
+<style>:root{--c1:#f59e0b;--c2:#fb7185;--c3:#c084fc;--c1d:#f59e0b;--pos:#34d399;--neg:#fb7185;--text:#fdf4ef;--muted:#c4a9b8;--bg:#150a12;--bg2:#241026;--bg3:#180a16;--card:rgba(255,255,255,.045);--cardline:rgba(255,255,255,.12);--line:rgba(255,255,255,.07);--g1:rgba(245,158,11,.20);--g2:rgba(251,113,133,.18);--g3:rgba(192,132,252,.16);--sh:rgba(251,113,133,.4);--icbg:rgba(245,158,11,.16);--icln:rgba(245,158,11,.4);--kn:7}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:
+  radial-gradient(1100px 620px at 8% -6%, var(--g1), transparent 60%),
+  radial-gradient(1000px 620px at 97% 2%, var(--g2), transparent 55%),
+  radial-gradient(900px 700px at 60% 112%, var(--g3), transparent 55%),
+  linear-gradient(160deg,var(--bg) 0%, var(--bg2) 60%, var(--bg3) 100%);
+  background-attachment:fixed;padding:22px clamp(12px,3vw,40px) 60px}
+.wrap{max-width:1400px;margin:0 auto}
+h1,h2,h3,.brand{font-family:'Sora','Inter',sans-serif}
+.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.logo{width:52px;height:52px;flex:0 0 auto;filter:drop-shadow(0 6px 18px var(--sh))}
+.brand{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:.3px;line-height:1.05}
+.brand span{background:linear-gradient(92deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subttl{color:var(--muted);font-size:13.5px;margin-top:3px;font-weight:500}
+.hero-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--cardline);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--text);font-weight:600;display:flex;align-items:center;gap:8px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+.chip.author{color:var(--muted)} .chip.author b{color:var(--text);font-weight:700}
+.tabs{display:flex;gap:6px;margin:6px 0 20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:14px;backdrop-filter:blur(8px);width:fit-content}
+.tab{padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--bg);background:linear-gradient(92deg,var(--c1),var(--c2));border-color:transparent;box-shadow:0 6px 20px var(--sh)}
+.kpis{display:grid;grid-template-columns:repeat(var(--kn),1fr);gap:12px;margin-bottom:22px}
+@media(max-width:1150px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--cardline);border-radius:16px;padding:15px 15px 14px;backdrop-filter:blur(10px);position:relative;overflow:hidden;opacity:0;transform:translateY(14px);animation:rise .6s forwards}
+.kpi::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:3px;background:linear-gradient(90deg,var(--c1),var(--c3))}
+.kpi .lab{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .val{font-family:'Sora';font-size:clamp(18px,2vw,23px);font-weight:800;margin-top:8px;line-height:1}
+.kpi .sub{font-size:11.5px;margin-top:7px;color:var(--muted);font-weight:500}
+@keyframes rise{to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.panel{background:var(--card);border:1px solid var(--cardline);border-radius:18px;padding:16px 16px 8px;backdrop-filter:blur(10px);opacity:0;transform:translateY(16px);animation:rise .6s forwards}
+.panel h3{font-size:14.5px;font-weight:700;letter-spacing:.2px}
+.panel .h3sub{font-size:12px;color:var(--muted);margin-top:3px;font-weight:500;margin-bottom:2px}
+.col12{grid-column:span 12}.col8{grid-column:span 8}.col6{grid-column:span 6}.col5{grid-column:span 5}.col7{grid-column:span 7}.col4{grid-column:span 4}
+@media(max-width:960px){.col8,.col6,.col5,.col7,.col4{grid-column:span 12}}
+.chart{width:100%;height:320px}.chart.tall{height:388px}.chart.sm{height:250px}
+.page{display:none}.page.active{display:block}
+.insight{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--text);line-height:1.5}
+.insight:last-child{border-bottom:none}
+.insight .ic{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:var(--icbg);border:1px solid var(--icln)}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
+.foot a{color:var(--c3);text-decoration:none}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--icbg);color:var(--c1);border:1px solid var(--icln);margin-left:6px}
+.dtable{width:100%;border-collapse:collapse;font-size:12.5px}
+.dtable th,.dtable td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+.dtable th{color:var(--muted);text-transform:uppercase;font-size:10.5px;letter-spacing:.5px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.hi{background:rgba(251,113,133,.16);color:#fda4af;border:1px solid rgba(251,113,133,.35)}
+.pill.md{background:rgba(251,191,36,.16);color:#fcd34d;border:1px solid rgba(251,191,36,.35)}
+.pill.lo{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+</style></head><body><div class="wrap">
+<div class="hero"><svg class="logo" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs><rect x="8" y="10" width="48" height="36" rx="9" fill="url(#g)" opacity=".2"/><rect x="8" y="10" width="48" height="36" rx="9" stroke="url(#g)" stroke-width="2.4"/><path d="M20 46l-4 8 12-8" fill="url(#g)"/><path d="M18 22h28M18 30h20" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></svg>
+<div><div class="brand">Review <span>Intelligence</span></div><div class="subttl">From 6,000 free-text reviews to sentiment, themes, aspects & an action queue</div></div>
+<div class="hero-right"><div class="chip"><span class="dot"></span>6,000 reviews · NLP pipeline</div><div class="chip author">by <b>Harshith Bandari</b></div></div>
+</div>
+<div class="tabs" id="tabs"><div class="tab active" data-p="overview">Overview</div>
+<div class="tab" data-p="aspects">Aspects</div>
+<div class="tab" data-p="action">Action Queue</div></div>
+<div class="kpis" id="kpis"></div>
+<div class="page active" id="page-overview"><div class="grid"><div class="panel col4"><h3>Sentiment Mix</h3><div class="h3sub">Model-predicted positive vs negative</div><div id="c_sent" class="chart tall"></div></div>
+<div class="panel col8"><h3>Discovered Themes by Volume</h3><div class="h3sub">Unsupervised clusters (KMeans); label shows avg sentiment</div><div id="c_theme" class="chart tall"></div></div>
+<div class="panel col6"><h3>Aspect Sentiment</h3><div class="h3sub">Average sentiment per aspect — packaging drags, battery leads</div><div id="c_aspect" class="chart "></div></div>
+<div class="panel col6"><h3>Sentiment by Product</h3><div class="h3sub">Which products are loved vs at risk</div><div id="c_prod" class="chart "></div></div>
+<div class="panel col12"><h3>Key Findings</h3><div class="h3sub"></div><div id="insights"></div></div>
+</div></div>
+<div class="page" id="page-aspects"><div class="grid"><div class="panel col6"><h3>% Negative by Aspect</h3><div class="h3sub">Share of mentions that skew negative</div><div id="c_aneg" class="chart tall"></div></div>
+<div class="panel col6"><h3>Mentions by Aspect</h3><div class="h3sub">Where the conversation volume is</div><div id="c_amen" class="chart tall"></div></div>
+<div class="panel col12"><h3>Sentiment by Product Category</h3><div class="h3sub">Category-level read on customer happiness</div><div id="c_cat" class="chart "></div></div>
+</div></div>
+<div class="page" id="page-action"><div class="grid"><div class="panel col12"><h3>Urgent Reviews — routed for response</h3><div class="h3sub">Negative reviews carrying refund / defective / safety signals, ranked by urgency</div><table class="dtable"><thead><tr><th>Product</th><th>Rating</th><th>Urgency</th><th>Review (truncated)</th></tr></thead><tbody><tr><td>LumiDesk LED Lamp</td><td><span class="pill hi">2★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously.</td></tr><tr><td>Nomad Backpack 30L</td><td><span class="pill hi">2★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously.</td></tr><tr><td>LumiDesk LED Lamp</td><td><span class="pill hi">1★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Stopped working after a few days, clearly defective, but fits great, exactly as described it is a safety hazard and overheated dangerously.</td></tr><tr><td>Nomad Backpack 30L</td><td><span class="pill hi">5★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Gave it a couple of weeks before writing this. stopped working after a few days, clearly defective. it took forever to arrive and arrived damaged in t…</td></tr><tr><td>TrailPro Water Bottle</td><td><span class="pill hi">4★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously.</td></tr><tr><td>LumiDesk LED Lamp</td><td><span class="pill hi">1★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Gave it a couple of weeks before writing this. stopped working after a few days, clearly defective it is a safety hazard and overheated dangerously.</td></tr><tr><td>Nomad Backpack 30L</td><td><span class="pill hi">3★</span></td><td><span class="pill hi">7</span></td><td style="color:var(--muted)">Delivery was late and the package was left in the rain. stopped working after a few days, clearly defective it is a safety hazard and overheated dange…</td></tr><tr><td>PeakFit Running Shoes</td><td><span class="pill hi">1★</span></td><td><span class="pill hi">6</span></td><td style="color:var(--muted)">Customer service never responded to my emails. delivery was late and the package was left in the rain it is a safety hazard and overheated dangerously…</td></tr></tbody></table></div>
+</div></div>
+
+<div class="foot">Built by <b>Harshith Bandari</b> · TF-IDF + Logistic Regression sentiment, KMeans theme discovery, rule-based aspect & urgency tagging (Python, scikit-learn) · <a href="https://github.com/harshithbandari/review-intelligence-nlp">GitHub repo</a><span class="badge">HONEST METRICS · 87.9% ACCURACY</span><br/>Synthetic dataset modeled on the structure of the public Amazon Reviews & Olist review datasets · every metric is produced by the pipeline (Python → results.json → this dashboard)</div>
+</div>
+<script>window.TH={"c1": "#f59e0b", "c2": "#fb7185", "c3": "#c084fc", "c1d": "#f59e0b", "pos": "#34d399", "neg": "#fb7185", "text": "#fdf4ef", "muted": "#c4a9b8", "bg": "#150a12", "bg2": "#241026", "bg3": "#180a16", "g1": "rgba(245,158,11,.20)", "g2": "rgba(251,113,133,.18)", "g3": "rgba(192,132,252,.16)", "sh": "rgba(251,113,133,.4)", "icbg": "rgba(245,158,11,.16)", "icln": "rgba(245,158,11,.4)", "tt": "rgba(30,12,26,.96)", "pal": ["#f59e0b", "#fb7185", "#c084fc", "#34d399", "#38bdf8", "#f472b6", "#a3e635"]};window.DATA=window.DATA||{};</script>
+<script>
+const D=window.DATA;const TH=window.TH;
+const AXIS={axisLine:{lineStyle:{color:'rgba(255,255,255,.16)'}},axisLabel:{color:TH.muted,fontSize:11},splitLine:{lineStyle:{color:'rgba(255,255,255,.05)'}}};
+const TT={backgroundColor:TH.tt,borderColor:TH.c2,borderWidth:1,textStyle:{color:TH.text,fontSize:12},padding:[9,13]};
+function grad(c1,c2){return new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:c1},{offset:1,color:c2}]);}
+function hgrad(c1,c2){return new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:c1},{offset:1,color:c2}]);}
+const charts={};
+function mk(id){if(charts[id]){charts[id].dispose();}const c=echarts.init(document.getElementById(id));charts[id]=c;return c;}
+const CH={
+ bar:(id,pairs,o={})=>{o=Object.assign({horiz:false,rotate:0,fmt:v=>v,c1:TH.c1,c2:TH.c1d},o);
+   let p=pairs.slice(); if(o.horiz)p.sort((a,b)=>a[1]-b[1]);
+   const cats=p.map(x=>x[0]),vals=p.map(x=>x[1]);
+   const base={tooltip:{trigger:'axis',...TT,valueFormatter:o.fmt},grid:{left:8,right:o.horiz?24:16,top:14,bottom:8,containLabel:true},animationDuration:800};
+   if(o.horiz)mk(id).setOption({...base,xAxis:{type:'value',...AXIS,axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},yAxis:{type:'category',data:cats,...AXIS},
+     series:[{type:'bar',data:vals,barWidth:'62%',itemStyle:{color:hgrad(o.c2,o.c1),borderRadius:[0,6,6,0]},label:{show:true,position:'right',color:TH.text,fontSize:11,formatter:e=>o.fmt(e.value)}}]});
+   else mk(id).setOption({...base,xAxis:{type:'category',data:cats,...AXIS,axisLabel:{...AXIS.axisLabel,rotate:o.rotate}},yAxis:{type:'value',...AXIS,axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},
+     series:[{type:'bar',data:vals,barWidth:'52%',itemStyle:{color:grad(o.c1,o.c2),borderRadius:[6,6,0,0]},label:{show:true,position:'top',color:TH.text,fontSize:11,formatter:e=>o.fmt(e.value)}}]});},
+ donut:(id,pairs,o={})=>{o=Object.assign({fmt:v=>v},o);
+   mk(id).setOption({tooltip:{trigger:'item',...TT,valueFormatter:o.fmt},
+    legend:{orient:'vertical',right:0,top:'center',textStyle:{color:TH.muted,fontSize:12},itemWidth:10,itemHeight:10},
+    series:[{type:'pie',radius:['52%','78%'],center:['38%','52%'],itemStyle:{borderColor:TH.bg,borderWidth:2,borderRadius:5},label:{show:false},
+     data:pairs.map((x,i)=>({name:x[0],value:x[1],itemStyle:{color:TH.pal[i%TH.pal.length]}}))}],animationDuration:800});},
+ line:(id,cats,vals,o={})=>{o=Object.assign({fmt:v=>v,color:TH.c1,rotate:0,min:null},o);
+   mk(id).setOption({tooltip:{trigger:'axis',...TT,valueFormatter:o.fmt},grid:{left:8,right:14,top:16,bottom:8,containLabel:true},
+    xAxis:{type:'category',data:cats,...AXIS,axisLabel:{...AXIS.axisLabel,rotate:o.rotate}},
+    yAxis:{type:'value',...AXIS,...(o.min!=null?{min:o.min}:{}),axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},
+    series:[{type:'line',smooth:true,symbol:'circle',symbolSize:6,data:vals,lineStyle:{width:3,color:o.color},itemStyle:{color:o.color},
+     areaStyle:{color:grad(o.color+'55',o.color+'05')}}],animationDuration:900});},
+ lines:(id,cats,series,o={})=>{o=Object.assign({fmt:v=>v,rotate:0},o);
+   mk(id).setOption({tooltip:{trigger:'axis',...TT,valueFormatter:o.fmt},legend:{data:series.map(s=>s.name),textStyle:{color:TH.muted},top:0,right:0,icon:'roundRect'},
+    grid:{left:8,right:14,top:34,bottom:8,containLabel:true},
+    xAxis:{type:'category',data:cats,...AXIS,axisLabel:{...AXIS.axisLabel,rotate:o.rotate}},
+    yAxis:{type:'value',...AXIS,axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},
+    series:series.map((s,i)=>({name:s.name,type:'line',smooth:true,symbol:s.dashed?'none':'circle',symbolSize:5,data:s.data,
+      lineStyle:{width:s.dashed?2.5:3,color:TH.pal[i%TH.pal.length],type:s.dashed?'dashed':'solid'},itemStyle:{color:TH.pal[i%TH.pal.length]},
+      areaStyle:s.area?{color:grad(TH.pal[i%TH.pal.length]+'40',TH.pal[i%TH.pal.length]+'03')}:null})),animationDuration:900});},
+ gbar:(id,cats,series,o={})=>{o=Object.assign({fmt:v=>v,rotate:0,stack:false},o);
+   mk(id).setOption({tooltip:{trigger:'axis',...TT,valueFormatter:o.fmt},legend:{data:series.map(s=>s.name),textStyle:{color:TH.muted},top:0,right:0,icon:'roundRect'},
+    grid:{left:8,right:12,top:34,bottom:8,containLabel:true},
+    xAxis:{type:'category',data:cats,...AXIS,axisLabel:{...AXIS.axisLabel,rotate:o.rotate}},
+    yAxis:{type:'value',...AXIS,axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},
+    series:series.map((s,i)=>({name:s.name,type:'bar',stack:o.stack?'s':null,data:s.data,barWidth:o.stack?'46%':'32%',
+      itemStyle:{color:grad(TH.pal[i%TH.pal.length],TH.pal[i%TH.pal.length]+'55'),borderRadius:[4,4,0,0]}})),animationDuration:800});},
+ diverging:(id,items,o={})=>{o=Object.assign({fmt:v=>v},o); let p=items.slice().sort((a,b)=>a.value-b.value);
+   mk(id).setOption({tooltip:{trigger:'axis',...TT,valueFormatter:o.fmt},grid:{left:8,right:24,top:14,bottom:8,containLabel:true},
+    xAxis:{type:'value',...AXIS,axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},
+    yAxis:{type:'category',data:p.map(x=>x.label),...AXIS},
+    series:[{type:'bar',data:p.map(x=>({value:x.value,itemStyle:{color:x.value>=0?hgrad(TH.pos,TH.pos+'99'):hgrad(TH.neg,TH.neg+'99'),borderRadius:x.value>=0?[0,6,6,0]:[6,0,0,6]}})),barWidth:'58%',
+      markLine:{silent:true,symbol:'none',lineStyle:{color:'rgba(255,255,255,.25)'},data:[{xAxis:0}]},
+      label:{show:true,position:'right',color:TH.text,fontSize:11,formatter:e=>o.fmt(e.value)}}],animationDuration:800});},
+ scatter:(id,pts,o={})=>{o=Object.assign({xname:'',yname:'',fmt:v=>v,mark:null},o);
+   mk(id).setOption({tooltip:{...TT,formatter:p=>'<b>'+p.data[3]+'</b><br/>'+o.xname+': '+o.fmt(p.data[0])+'<br/>'+o.yname+': '+p.data[1]},
+    grid:{left:8,right:18,top:16,bottom:8,containLabel:true},
+    xAxis:{type:'value',name:o.xname,nameTextStyle:{color:TH.muted},...AXIS,axisLabel:{...AXIS.axisLabel,formatter:o.fmt}},
+    yAxis:{type:'value',name:o.yname,nameTextStyle:{color:TH.muted},...AXIS},
+    series:[{type:'scatter',data:pts.map((c,i)=>({value:[c.x,c.y,c.r,c.label],symbolSize:c.sz||18,
+      itemStyle:{color:TH.pal[i%TH.pal.length],opacity:.85,shadowBlur:12,shadowColor:'rgba(0,0,0,.4)'},
+      label:{show:true,formatter:c.label,position:'top',color:TH.text,fontSize:10.5,fontWeight:600}})),
+      ...(o.mark?{markLine:{silent:true,symbol:'none',lineStyle:{color:'rgba(255,255,255,.3)',type:'dashed'},data:o.mark}}:{})}],animationDuration:800});},
+};
+const kEl=document.getElementById('kpis');
+D.kpis.forEach((k,i)=>{const d=document.createElement('div');d.className='kpi';d.style.animationDelay=(i*55)+'ms';
+ d.innerHTML='<div class="lab">'+k.lab+'</div><div class="val">'+k.val+'</div><div class="sub">'+k.sub+'</div>';kEl.appendChild(d);});
+const insEl=document.getElementById('insights');
+if(insEl)D.insights.forEach(t=>{const d=document.createElement('div');d.className='insight';d.innerHTML='<div class="ic">▶</div><div>'+t+'</div>';insEl.appendChild(d);});
+document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page-'+t.dataset.p).classList.add('active');
+ setTimeout(()=>{Object.values(charts).forEach(c=>c.resize());},30);});
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
+
+
+CH.donut('c_sent',D.sentiment,{fmt:v=>v.toFixed(1)+'%'});
+CH.bar('c_theme',D.themes.map(t=>[t[0]+' ('+(t[2]>=0?'+':'')+t[2].toFixed(2)+')',t[1]]),{horiz:true,fmt:v=>v.toLocaleString(),c1:'#c084fc',c2:'#fb7185'});
+CH.diverging('c_aspect',D.aspects.map(a=>({label:a.aspect,value:a.avg_sentiment})),{fmt:v=>(v>=0?'+':'')+v.toFixed(2)});
+CH.diverging('c_prod',D.by_product.map(p=>({label:p[0],value:p[1]})),{fmt:v=>(v>=0?'+':'')+v.toFixed(2)});
+CH.bar('c_aneg',D.aspects.map(a=>[a.aspect,a.pct_negative]),{horiz:true,fmt:v=>v.toFixed(0)+'%',c1:'#fb7185',c2:'#f59e0b'});
+CH.bar('c_amen',D.aspects.map(a=>[a.aspect,a.mentions]),{horiz:true,fmt:v=>v.toLocaleString(),c1:'#38bdf8',c2:'#c084fc'});
+CH.diverging('c_cat',D.by_cat.map(p=>({label:p[0],value:p[1]})),{fmt:v=>(v>=0?'+':'')+v.toFixed(2)});
+
+</script></body></html>

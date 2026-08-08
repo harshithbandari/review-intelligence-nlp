@@ -1,5 +1,13 @@
 # Review Intelligence — NLP Analyzer for Customer Reviews
 
+### ▶ Live interactive dashboard: **https://harshithbandari.github.io/review-intelligence-nlp/**
+
+An NLP pipeline that turns 6,000 free-text reviews into decisions — sentiment (87.9% accuracy), theme discovery, aspect-level sentiment, urgency triage and an auto-extracted feature backlog.
+
+Every number on the dashboard is produced by the pipeline in this repo — nothing is hand-typed.
+
+---
+
 An end-to-end NLP pipeline that turns thousands of free-text product reviews into
 decisions: **what customers feel, which themes drive complaints, what features
 they're asking for, and which reviews need action today**. Built with **Python,

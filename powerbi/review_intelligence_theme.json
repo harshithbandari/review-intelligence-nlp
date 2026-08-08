@@ -1,0 +1,66 @@
+{
+ "name": "Review Intelligence",
+ "dataColors": [
+  "#f59e0b",
+  "#fb7185",
+  "#c084fc",
+  "#34d399",
+  "#38bdf8",
+  "#f472b6",
+  "#a3e635",
+  "#1a0e16"
+ ],
+ "background": "#150a12",
+ "foreground": "#fdf4ef",
+ "tableAccent": "#fb7185",
+ "good": "#34d399",
+ "neutral": "#38bdf8",
+ "bad": "#fb7185",
+ "maximum": "#f59e0b",
+ "center": "#c084fc",
+ "minimum": "#150a12",
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "color": {
+       "solid": {
+        "color": "#150a12"
+       }
+      }
+     }
+    ],
+    "border": [
+     {
+      "color": {
+       "solid": {
+        "color": "#2a2436"
+       }
+      },
+      "radius": 10
+     }
+    ],
+    "title": [
+     {
+      "fontColor": {
+       "solid": {
+        "color": "#fdf4ef"
+       }
+      },
+      "fontSize": 12
+     }
+    ],
+    "labels": [
+     {
+      "color": {
+       "solid": {
+        "color": "#fdf4ef"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
